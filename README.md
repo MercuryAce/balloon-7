@@ -18,9 +18,6 @@ Metadata: https://raw.githubusercontent.com/MercuryAce/balloon-7/main/metadata.j
 The metadata update authority is still the treasury wallet. A later mainnet mint should remove that authority after the icon has been checked.
 
 ## Mainnet
-  Address: 
-  Program: 
-  Supply: 
 
 Mint: `4s4tpfd3MPQWoCikRMU1ZDiped5tYXCck6qkJFNSAR6y`
 
