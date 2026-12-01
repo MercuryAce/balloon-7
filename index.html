@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balloon 7</title>
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      color: #111;
+      background: #fff;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    #field {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .mark {
+      position: fixed;
+      z-index: 2;
+      top: 1.25rem;
+      left: 1.25rem;
+      width: 9.5rem;
+      height: auto;
+      border: 3px solid #b00000;
+      background: #fff;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 7.5rem 1.25rem 3rem;
+    }
+
+    article {
+      width: min(38rem, 100%);
+      background: #fff;
+      border: 1px solid #111;
+      padding: 1.6rem 1.4rem 1.3rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 400;
+      font-size: 1.7rem;
+      letter-spacing: 0.12em;
+    }
+
+    .symbol {
+      margin: 0.2rem 0 1rem;
+      letter-spacing: 0.18em;
+    }
+
+    p {
+      margin: 0.75rem 0;
+      line-height: 1.45;
+    }
+
+    .seven {
+      color: #b00000;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 0.45rem 0.8rem;
+      margin: 1.1rem 0 0;
+    }
+
+    dt {
+      margin: 0;
+    }
+
+    dd {
+      margin: 0;
+      word-break: break-all;
+    }
+
+    a {
+      color: #111;
+    }
+
+    @media (max-width: 640px) {
+      .mark {
+        width: 5.5rem;
+      }
+
+      main {
+        padding-top: 6.5rem;
+      }
+
+      dl {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <img class="mark" src="assets/icon.png" alt="Red balloon with a seven for a brow, on a chequered ring">
+  <main>
+    <article>
+      <h1>BALLOON <span class="seven">7</span></h1>
+      <p class="symbol">BLN<span class="seven">7</span></p>
+      <p>
+        The supply is <span class="seven">1,000,000,007</span>.
+        That number is prime. Seven is prime.
+        Divide the large one by the small one and the remainder is 6.
+        A billion and seven will not split into sevens.
+      </p>
+      <p>
+        <span class="seven">1,000,000,007</span> and
+        <span class="seven">1,000,000,009</span> are twin primes.
+        The mint stopped on the seven.
+      </p>
+      <p>
+        Nine decimals. The mint authority is off. The freeze authority is off.
+        The name, the symbol, and this picture cannot be changed.
+      </p>
+      <dl>
+        <dt>Mint</dt>
+        <dd><a href="https://solscan.io/token/4s4tpfd3MPQWoCikRMU1ZDiped5tYXCck6qkJFNSAR6y">4s4tpfd3MPQWoCikRMU1ZDiped5tYXCck6qkJFNSAR6y</a></dd>
+        <dt><span class="seven">1,000,000,000</span></dt>
+        <dd>Phantom 9ywmNjtVnUZEzgxWAUcb3gd7nDmQkpHzbWzpejiqbvm3</dd>
+        <dt><span class="seven">7</span></dt>
+        <dd>Solflare 7ABYGgS26wJQhSx4NJJjhjy1ZbRSriL6pZxP7oEUUKEi</dd>
+        <dt>Picture</dt>
+        <dd><a href="https://gateway.irys.xyz/4PFdVq1P9WsSx1WEoVNnR7ukRE1vqWgh2FKXsc81czEL">gateway.irys.xyz</a></dd>
+      </dl>
+    </article>
+  </main>
+  <script>
+    const canvas = document.getElementById("field");
+    const context = canvas.getContext("2d", { alpha: false });
+
+    function paint() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.floor(window.innerWidth * ratio);
+      const height = Math.floor(window.innerHeight * ratio);
+      canvas.width = width;
+      canvas.height = height;
+
+      const image = context.createImageData(width, height);
+      const pixels = image.data;
+      const originX = width / 2;
+      const originY = height / 2;
+      const scale = Math.min(width, height) / 11;
+      const step = Math.log(1.65);
+
+      for (let y = 0; y < height; y++) {
+        const north = (y - originY) / scale;
+        for (let x = 0; x < width; x++) {
+          const east = (x - originX) / scale;
+          const across = Math.abs(east * north);
+          const opening = Math.abs(east * east - north * north);
+          const band =
+            Math.floor(Math.log(across + 0.35) / step) +
+            Math.floor(Math.log(opening + 0.35) / step);
+          const ink = (band & 1) === 0 ? 255 : 12;
+          const index = (y * width + x) * 4;
+          pixels[index] = ink;
+          pixels[index + 1] = ink;
+          pixels[index + 2] = ink;
+          pixels[index + 3] = 255;
+        }
+      }
+
+      context.putImageData(image, 0, 0);
+    }
+
+    paint();
+    window.addEventListener("resize", paint);
+  </script>
+</body>
+</html>

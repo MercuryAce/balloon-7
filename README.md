@@ -34,6 +34,6 @@ Mint authority is disabled. Freeze authority is unset.
 | Treasury | `9ywmNjtVnUZEzgxWAUcb3gd7nDmQkpHzbWzpejiqbvm3` | 1,000,000,000 |
 | Operations | `7ABYGgS26wJQhSx4NJJjhjy1ZbRSriL6pZxP7oEUUKEi` | 7 |
 
-Metadata: `https://gateway.irys.xyz/EDUQsznzfjMYtewRqApsQSX7etDcUdXsDGSoWqkovx28`
+Metadata: https://gateway.irys.xyz/EDUQsznzfjMYtewRqApsQSX7etDcUdXsDGSoWqkovx28
 
 
